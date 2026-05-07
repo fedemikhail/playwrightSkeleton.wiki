@@ -44,6 +44,7 @@ export class DbClient {
     await this.pool.end();
   }
 }
+
 2. Query Layer
 // db/queries/content.queries.ts
 
@@ -63,6 +64,8 @@ export class ContentQueries {
     );
   }
 }
+
+
 🧪 Fixture Setup (Injection Layer)
 // fixtures/test.fixture.ts
 
@@ -94,6 +97,8 @@ export const test = base.extend<Fixtures>({
 });
 
 export { expect } from '@playwright/test';
+
+
 📄 Page Object
 // pages/ContentEditorPage.ts
 
@@ -123,6 +128,8 @@ export class ContentEditorPage {
     }
   }
 }
+
+
 🧩 Component (Reusable UI)
 // components/RightPanel.ts
 
@@ -151,6 +158,8 @@ export class RightPanel {
     await this.clickButton('Translation');
   }
 }
+
+
 🧪 Test Example
 // tests/content/content-validation.spec.ts
 
@@ -176,6 +185,8 @@ test('validate content editor messages', async ({
     'Runtime shall be greater than 00:00:00.'
   ]);
 });
+
+
 🔁 Execution Flow
 What happens when test runs:
 Playwright starts test
@@ -189,10 +200,12 @@ Uses page object
 Page uses component
 Assertions run
 DB connection is closed automatically
+
 ✅ Key Principles
 Tests
 ❌ No locators
 ❌ No SQL
+
 ✅ Only business flow
 Pages
 Encapsulate page logic
@@ -205,6 +218,7 @@ No test logic
 DB Layer
 Isolated in db/queries
 No SQL in tests
+
 🧠 Summary
 Test
  ├── uses Fixture
@@ -212,6 +226,8 @@ Test
  │     ├── Queries
  │     └── Page Object
  │            └── Component
+
+
 🚀 Result
 Clean tests
 Reusable components
